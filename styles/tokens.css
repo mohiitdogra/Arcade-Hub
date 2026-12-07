@@ -1,0 +1,19 @@
+:root {
+    --bg-color: #050b14;
+    --accent: #38bdf8;
+    --accent-glow: rgba(0, 243, 255, 0.6);
+    --secondary: #bc13fe;
+    --text: #e0f2fe;
+    --error: #ff0055;
+    --nav-bg: rgba(5, 11, 20, 0.8);
+    --desc-bg: rgba(10, 20, 35, 0.7);
+    --card-bg: linear-gradient(145deg, rgba(20, 30, 50, 0.8), rgba(10, 15, 25, 0.9));
+    --card-border: rgba(56, 189, 248, 0.15);
+    --modal-surface: #1e293b;
+    --modal-subsurface: #0f172a;
+    --modal-border: #334155;
+    --bg-elem-opacity: 0.15;
+    --star-color: #fff;
+    --grid-color: rgba(56, 189, 248, 0.2);
+    --main-font: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}

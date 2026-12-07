@@ -1,0 +1,576 @@
+/* Navbar */
+.navbar {
+    display: flex;
+    padding: 1rem 5%;
+    background: var(--nav-bg);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(0, 243, 255, 0.1);
+    position: sticky;
+    top: 0;
+    align-items: center;
+    min-height: 70px;
+    z-index: 100;
+    box-shadow: 0 0 20px rgba(0, 243, 255, 0.05);
+}
+
+.auth-buttons {
+    margin-left: auto;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.navbar .logo {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 1.8rem;
+    font-weight: 900;
+    letter-spacing: 2px;
+    color: var(--text);
+    text-transform: uppercase;
+    cursor: default;
+    text-shadow: 0 0 10px rgba(0, 243, 255, 0.5);
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    white-space: nowrap;
+}
+
+.logo span {
+    color: var(--accent);
+    animation: flicker 3s linear infinite;
+}
+
+#openLogin {
+    background: transparent;
+    color: var(--text);
+}
+
+#openLogin:hover {
+    color: var(--accent);
+    transform: translateY(-2px);
+    text-shadow: 0 0 8px var(--accent);
+}
+
+/* Hamburger Menu & Drawer */
+.menu-container {
+    position: relative;
+    margin-right: 1rem;
+}
+
+.hamburger {
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    padding: 6px;
+}
+
+.line {
+    width: 25px;
+    height: 3px;
+    background-color: var(--text);
+    border-radius: 2px;
+    transition: 0.3s;
+}
+
+.dropdown-menu {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 280px;
+    height: 100vh;
+    background: rgba(15, 23, 42, 0.98);
+    border: none;
+    border-right: 1px solid var(--accent);
+    border-radius: 0;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 5px 0 25px rgba(0, 0, 0, 0.5);
+    z-index: 3000;
+    padding-top: 80px;
+    transform: translateX(-100%);
+    transition: transform 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+    opacity: 1;
+    pointer-events: auto;
+    clip-path: none;
+}
+
+.menu-visible {
+    transform: translateX(0);
+}
+
+.dropdown-menu .drawer-btn {
+    display: block;
+    width: 90%;
+    margin: 0.5rem auto;
+    padding: 0.75rem 1rem;
+    background: #334155;
+    color: white;
+    border: none;
+    border-radius: 0.5rem;
+    clip-path: none;
+    cursor: pointer;
+    text-align: center;
+    font-size: 0.95rem;
+    transition: all 0.3s ease;
+}
+
+.dropdown-menu .drawer-btn:hover {
+    background: #475569;
+    box-shadow: 0 0 15px var(--accent);
+    transform: scale(1.03);
+}
+
+.dropdown-menu .drawer-btn.logout-btn {
+    margin-top: auto;
+    margin-bottom: 2rem;
+    background: #ef4444;
+}
+
+.dropdown-menu .drawer-btn.logout-btn:hover {
+    background: #dc2626;
+    box-shadow: 0 0 15px #ef4444;
+}
+
+/* User Greeting Badge */
+#userGreeting {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    cursor: pointer;
+    padding: 6px 16px;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    margin-left: 15px;
+    position: relative;
+    z-index: 10;
+}
+
+.avatar-box {
+    width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    transition: all 0.3s ease;
+    flex-shrink: 0;
+}
+
+.username-text {
+    font-weight: bold;
+    user-select: none;
+}
+
+/* Retro Theme User Style */
+body.theme-retro #userGreeting {
+    background: #000;
+    border: 2px solid var(--accent);
+    box-shadow: 4px 4px 0 rgba(0, 0, 0, 0.5);
+    font-family: 'Press Start 2P', cursive;
+    font-size: 0.6rem;
+    color: var(--accent);
+    border-radius: 0;
+}
+body.theme-retro #userGreeting:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: 6px 6px 0 var(--accent);
+    background: var(--accent);
+    color: #000;
+}
+body.theme-retro .avatar-box {
+    border: 2px solid currentColor;
+    border-radius: 0;
+    background: #000;
+}
+
+/* Brain Theme User Style */
+body.theme-brain #userGreeting {
+    background: rgba(15, 23, 42, 0.8);
+    border: 1px solid var(--accent);
+    border-radius: 50px;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 0.9rem;
+    letter-spacing: 1px;
+    color: #fff;
+    box-shadow: 0 0 15px rgba(168, 85, 247, 0.2);
+    padding-left: 6px;
+}
+body.theme-brain #userGreeting:hover {
+    box-shadow: 0 0 25px var(--accent);
+    border-color: #fff;
+}
+body.theme-brain .avatar-box {
+    border-radius: 50%;
+    border: 2px solid var(--accent);
+    box-shadow: inset 0 0 10px var(--accent);
+}
+
+/* New Era Theme User Style */
+body.theme-newera #userGreeting {
+    background: linear-gradient(135deg, rgba(244, 63, 94, 0.1), rgba(0, 0, 0, 0.8));
+    border-top: 1px solid var(--accent);
+    border-bottom: 1px solid var(--accent);
+    clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
+    font-family: 'Rajdhani', sans-serif;
+    font-weight: 700;
+    font-size: 1.1rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: var(--accent);
+    padding: 5px 25px;
+}
+body.theme-newera #userGreeting:hover {
+    background: var(--accent);
+    color: #fff;
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
+}
+body.theme-newera .avatar-box {
+    transform: rotate(45deg);
+    border: 1px solid var(--accent);
+    box-shadow: 0 0 10px var(--accent);
+    margin-right: 5px;
+}
+body.theme-newera .avatar-box svg {
+    transform: rotate(-45deg) scale(1.2);
+}
+
+/* Hero Section */
+.hero {
+    text-align: center;
+    padding: 100px 20px;
+}
+
+.hero h1 {
+    font-family: var(--main-font);
+    font-size: 4rem;
+    letter-spacing: 5px;
+    margin-bottom: 0.5rem;
+    display: inline-block;
+    animation: float 4s ease-in-out infinite;
+}
+
+.floating-text {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 2px;
+}
+
+.floating-text span {
+    display: inline-block;
+    font-size: 4rem;
+    font-weight: 800;
+    font-family: var(--main-font);
+    animation: randomFloat 3s ease-in-out infinite;
+}
+
+.accent-letter {
+    color: var(--accent);
+}
+
+.tagline {
+    color: var(--accent);
+    text-transform: uppercase;
+    font-weight: bold;
+    letter-spacing: 4px;
+    font-family: var(--main-font);
+    font-size: 1.5rem;
+}
+
+.description-box {
+    max-width: 800px;
+    margin: 2rem auto;
+    padding: 2rem;
+    background: var(--desc-bg);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(0, 243, 255, 0.1);
+    border-left: 4px solid var(--accent);
+    border-right: 4px solid var(--secondary);
+    box-shadow: 0 0 30px rgba(0, 0, 0, 0.5);
+    line-height: 1.8;
+    color: var(--text);
+    font-size: 1.2rem;
+    position: relative;
+}
+
+/* Background Animations */
+.bg-animation {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    background: radial-gradient(circle at center, #0f172a 0%, #000000 100%);
+    overflow: hidden;
+}
+
+.glow-orb {
+    position: absolute;
+    width: 600px;
+    height: 600px;
+    background: radial-gradient(circle, rgba(56, 189, 248, 0.15) 0%, transparent 70%);
+    border-radius: 50%;
+    top: -100px;
+    left: -100px;
+    animation: drift 15s linear infinite alternate;
+}
+
+.star-field {
+    position: absolute;
+    width: 200%;
+    height: 200%;
+    background-image:
+        radial-gradient(1px 1px at 25% 35%, var(--star-color) 100%, transparent),
+        radial-gradient(1px 1px at 50% 70%, var(--star-color) 100%, transparent),
+        radial-gradient(2px 2px at 10% 40%, rgba(56, 189, 248, 0.5) 100%, transparent);
+    background-size: 500px 500px;
+    opacity: 0.3;
+    animation: spaceMove 60s linear infinite;
+}
+
+.retro-grid {
+    position: absolute;
+    bottom: -25%;
+    left: -50%;
+    width: 200%;
+    height: 100%;
+    background-image:
+        linear-gradient(var(--grid-color) 1px, transparent 1px),
+        linear-gradient(90deg, var(--grid-color) 1px, transparent 1px);
+    background-size: 50px 50px;
+    transform: perspective(500px) rotateX(60deg);
+    animation: gridScroll 1.5s linear infinite;
+    z-index: 0;
+    pointer-events: none;
+    mask-image: linear-gradient(to top, black 0%, transparent 80%);
+    -webkit-mask-image: linear-gradient(to top, black 0%, transparent 80%);
+}
+
+@keyframes gridScroll {
+    0% { background-position: 0 0; }
+    100% { background-position: 0 50px; }
+}
+
+@keyframes drift {
+    from { transform: translate(0, 0); }
+    to { transform: translate(40vw, 30vh); }
+}
+
+@keyframes spaceMove {
+    from { transform: translateY(0); }
+    to { transform: translateY(-500px); }
+}
+
+.retro-bg, .brain-bg, .newera-bg {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.retro-symbol {
+    position: absolute;
+    font-family: 'Press Start 2P', cursive;
+    font-size: 1.5rem;
+    color: var(--accent);
+    opacity: var(--bg-elem-opacity);
+    animation: floatSymbol 8s ease-in-out infinite;
+    text-shadow: 0 0 5px var(--accent);
+}
+
+.brain-symbol {
+    position: absolute;
+    font-family: 'Orbitron', sans-serif;
+    font-weight: bold;
+    font-size: 2rem;
+    color: var(--accent);
+    opacity: var(--bg-elem-opacity);
+    animation: floatSymbol 8s ease-in-out infinite;
+    text-shadow: 0 0 5px var(--accent);
+}
+
+.newera-symbol {
+    position: absolute;
+    font-family: 'Rajdhani', sans-serif;
+    font-weight: bold;
+    font-size: 2rem;
+    color: var(--accent);
+    opacity: var(--bg-elem-opacity);
+    animation: floatSymbol 8s ease-in-out infinite;
+    text-shadow: 0 0 5px var(--accent);
+}
+
+/* UFO Animation */
+.ufo-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 50;
+    transition: transform 2s ease-in-out;
+    pointer-events: none;
+}
+
+.ufo-ship {
+    width: 60px;
+    height: 40px;
+    position: relative;
+    filter: drop-shadow(0 0 10px var(--accent));
+}
+
+.ufo-beam {
+    position: absolute;
+    top: 30px;
+    left: 15px;
+    width: 30px;
+    height: 0;
+    background: linear-gradient(to bottom, rgba(56, 189, 248, 0.6), transparent);
+    opacity: 0;
+    transition: all 0.3s;
+    z-index: -1;
+    pointer-events: none;
+}
+
+.ufo-glass {
+    width: 30px;
+    height: 20px;
+    background: rgba(200, 240, 255, 0.6);
+    border-radius: 50% 50% 0 0;
+    position: absolute;
+    top: 0;
+    left: 15px;
+    border: 2px solid var(--accent);
+    border-bottom: none;
+    z-index: 2;
+    overflow: hidden;
+}
+
+.ufo-pilot {
+    width: 16px;
+    height: 16px;
+    background: #fbbf24;
+    border-radius: 50%;
+    position: absolute;
+    bottom: -5px;
+    left: 7px;
+    box-shadow: inset -2px -2px rgba(0, 0, 0, 0.2);
+}
+
+.ufo-pilot::before {
+    content: '';
+    position: absolute;
+    top: 4px;
+    left: 3px;
+    width: 3px;
+    height: 3px;
+    background: black;
+    border-radius: 50%;
+    box-shadow: 6px 0 0 black;
+}
+
+.ufo-base {
+    width: 60px;
+    height: 20px;
+    background: linear-gradient(to bottom, #475569, #1e293b);
+    border-radius: 50%;
+    position: absolute;
+    top: 15px;
+    left: 0;
+    border: 2px solid var(--accent);
+    z-index: 1;
+}
+
+.ufo-lights {
+    position: absolute;
+    top: 22px;
+    left: 10px;
+    width: 40px;
+    height: 5px;
+    z-index: 3;
+    display: flex;
+    justify-content: space-between;
+}
+
+.ufo-lights::before,
+.ufo-lights::after {
+    content: '';
+    width: 4px;
+    height: 4px;
+    background: #ef4444;
+    border-radius: 50%;
+    animation: blinkLights 0.5s infinite alternate;
+}
+
+.ufo-lights::after {
+    animation-delay: 0.25s;
+}
+
+@keyframes blinkLights {
+    from { opacity: 0.3; }
+    to { opacity: 1; box-shadow: 0 0 5px #ef4444; }
+}
+
+/* Responsive Navbar & Hero for Mobile */
+@media (max-width: 768px) {
+    .navbar {
+        padding: 0.75rem 1rem;
+        min-height: 60px;
+    }
+
+    .navbar .logo {
+        position: static;
+        transform: none;
+        font-size: 1.2rem;
+        letter-spacing: 1px;
+        margin-right: auto;
+    }
+
+    .menu-container {
+        margin-right: 0.75rem;
+    }
+
+    .auth-buttons button {
+        padding: 8px 14px;
+        font-size: 0.75rem;
+    }
+
+    #userGreeting {
+        padding: 4px 10px;
+        margin-left: 6px;
+        gap: 6px;
+    }
+
+    .avatar-box {
+        width: 26px;
+        height: 26px;
+    }
+
+    .username-text {
+        max-width: 80px;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+        font-size: 0.75rem;
+    }
+
+    .hero {
+        padding: 50px 16px;
+    }
+
+    .floating-text span,
+    .hero h1 {
+        font-size: 2.3rem;
+    }
+
+    .tagline {
+        font-size: 1rem;
+        letter-spacing: 2px;
+    }
+
+    .description-box {
+        padding: 1.25rem;
+        font-size: 1rem;
+        margin: 1.25rem auto;
+    }
+
+    .dropdown-menu {
+        width: min(280px, 82vw);
+    }
+}

@@ -1,0 +1,258 @@
+/* Modals */
+.modal {
+    display: flex;
+    visibility: hidden;
+    opacity: 0;
+    transition: opacity 0.3s ease, visibility 0.3s ease;
+    position: fixed;
+    z-index: 4000;
+    inset: 0;
+    padding: 1rem;
+    background-color: rgba(0, 0, 0, 0.85);
+    backdrop-filter: blur(5px);
+    align-items: center;
+    justify-content: center;
+    overflow-y: auto;
+}
+
+.modal.show {
+    visibility: visible;
+    opacity: 1;
+}
+
+.modal-content {
+    background: var(--card-bg);
+    backdrop-filter: blur(15px);
+    padding: 2.25rem;
+    border-radius: 20px;
+    border: 1px solid rgba(0, 243, 255, 0.3);
+    box-shadow: 0 0 30px rgba(56, 189, 248, 0.3);
+    width: 100%;
+    max-width: 420px;
+    max-height: 90vh;
+    overflow-y: auto;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 1.2rem;
+    transform: scale(0.9);
+    transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.modal.show .modal-content {
+    transform: scale(1);
+}
+
+/* Auth Modal with Interactive Aliens */
+.auth-modal-content {
+    max-width: 680px;
+    flex-direction: row;
+    align-items: stretch;
+    gap: 1.5rem;
+}
+
+.auth-left-panel {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    width: 100%;
+    z-index: 10;
+}
+
+.auth-remember-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #94a3b8;
+    font-size: 0.9rem;
+}
+
+.auth-remember-row input {
+    width: 16px;
+    height: 16px;
+    accent-color: var(--accent);
+    cursor: pointer;
+}
+
+.auth-remember-row label {
+    cursor: pointer;
+    user-select: none;
+}
+
+.alien-panel {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding-left: 14px;
+    border-left: 1px solid #334155;
+    min-width: 240px;
+    overflow: hidden;
+}
+
+#authSubmit:hover {
+    letter-spacing: 1px;
+    background: #22c55e;
+    color: white;
+}
+
+#closeModal {
+    background: transparent;
+    color: #94a3b8;
+    font-size: 0.9rem;
+}
+
+#closeModal:hover {
+    background: #475569;
+    color: #fff;
+}
+
+/* Dynamic / Utility Modals (Profile, Scoreboard, Mode Select) */
+.dynamic-modal {
+    position: fixed;
+    inset: 0;
+    padding: 1rem;
+    background: rgba(0, 0, 0, 0.8);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    z-index: 4500;
+    backdrop-filter: blur(5px);
+}
+
+.dynamic-modal.open {
+    display: flex;
+}
+
+.dynamic-modal-card {
+    background: var(--modal-surface);
+    padding: 1.75rem;
+    border-radius: 1rem;
+    width: 100%;
+    max-width: 420px;
+    max-height: 88vh;
+    overflow-y: auto;
+    border: 1px solid var(--modal-border);
+    color: #fff;
+    box-shadow: 0 0 25px rgba(0, 0, 0, 0.6);
+}
+
+.dynamic-modal-card h2 {
+    margin-top: 0;
+    color: var(--accent);
+    text-align: center;
+}
+
+.profile-stats-box {
+    background: var(--modal-subsurface);
+    padding: 1rem;
+    border-radius: 0.5rem;
+    margin-bottom: 1.25rem;
+    text-align: center;
+    border: 1px solid var(--modal-border);
+}
+
+.avatar-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+}
+
+.avatar-option {
+    cursor: pointer;
+    border: 2px solid transparent;
+    border-radius: 0.5rem;
+    padding: 5px;
+    background: var(--modal-subsurface);
+    transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.avatar-option.selected {
+    border-color: var(--accent);
+    transform: scale(1.04);
+}
+
+.score-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.6rem 0.75rem;
+    background: var(--modal-subsurface);
+    border-radius: 0.35rem;
+}
+
+.mode-btn {
+    display: block;
+    width: 100%;
+    padding: 1rem;
+    margin: 0.75rem 0;
+    background: var(--modal-subsurface);
+    color: white;
+    border: 1px solid var(--modal-border);
+    border-radius: 0.5rem;
+    clip-path: none;
+    font-size: 1rem;
+    transition: all 0.25s ease;
+}
+
+.mode-btn:hover {
+    border-color: var(--accent);
+    box-shadow: 0 0 15px var(--accent);
+    transform: scale(1.03);
+}
+
+/* Game Over Modal Glitch Text */
+.game-over-char {
+    display: inline-block;
+}
+
+.game-char {
+    display: inline-block;
+    color: #fff;
+    text-shadow: 0 0 10px rgba(255, 255, 255, 0.8), 0 0 20px rgba(255, 255, 255, 0.4);
+}
+
+.over-char-wrapper {
+    display: inline-block;
+}
+
+.over-char {
+    display: inline-block;
+    color: #f87171;
+    text-shadow: 0 0 8px #f87171;
+    animation: glitchSwap 4s infinite;
+}
+
+@keyframes glitchSwap {
+    0%, 45% { color: #f87171; text-shadow: 0 0 8px #f87171; transform: translate(0, 0); }
+    46% { color: #fff; text-shadow: 2px 0 #0f0, -2px 0 #f00; transform: translate(3px, -2px); }
+    47% { color: #fff; text-shadow: -2px 0 #0f0, 2px 0 #f00; transform: translate(-3px, 2px); }
+    48%, 95% { color: #4ade80; text-shadow: 0 0 8px #4ade80; transform: translate(0, 0); }
+    96% { color: #fff; text-shadow: 2px 0 #f00, -2px 0 #0f0; transform: translate(-3px, -2px); }
+    97% { color: #fff; text-shadow: -2px 0 #f00, 2px 0 #0f0; transform: translate(3px, 2px); }
+    98%, 100% { color: #f87171; text-shadow: 0 0 8px #f87171; transform: translate(0, 0); }
+}
+
+@media (max-width: 720px) {
+    .modal-content {
+        padding: 1.5rem;
+    }
+
+    .auth-modal-content {
+        flex-direction: column;
+        max-width: 420px;
+    }
+
+    .alien-panel {
+        border-left: none;
+        border-top: 1px solid #334155;
+        padding-left: 0;
+        padding-top: 10px;
+        min-width: 0;
+        max-height: 150px;
+    }
+
+    .alien-panel svg {
+        max-height: 140px;
+    }
+}
