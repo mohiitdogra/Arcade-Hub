@@ -9,10 +9,11 @@ function ensureScoreboardModal() {
     modal.id = 'scoreboardModal';
     modal.className = 'dynamic-modal';
     modal.innerHTML = `
-        <div class="dynamic-modal-card">
-            <h2>High Scores</h2>
-            <div id="scoresList" style="display: flex; flex-direction: column; gap: 0.5rem;"></div>
-            <button id="closeScoreboardBtn" type="button" style="width: 100%; margin-top: 1.5rem; background: #334155; color: white; border-radius: 0.5rem; clip-path: none;">Close</button>
+        <div class="dynamic-modal-card retro-panel">
+            <h2 class="retro-modal-title">HALL OF FAME</h2>
+            <div id="scoreboardPlayerLabel" class="scoreboard-sub"></div>
+            <div id="scoresList" class="scores-list"></div>
+            <button id="closeScoreboardBtn" type="button" class="btn-secondary" style="width: 100%; margin-top: 1.25rem;">CLOSE</button>
         </div>
     `;
     document.body.appendChild(modal);
@@ -29,23 +30,29 @@ export function openScoreboardModal() {
     closeDropdownMenu();
 
     const list = document.getElementById('scoresList');
+    const sub = document.getElementById('scoreboardPlayerLabel');
     list.innerHTML = '';
 
     const currentUser = getCurrentUser();
+    if (sub) sub.innerText = currentUser ? `PILOT: ${currentUser}` : 'NO PILOT SELECTED';
+
     const data = getArcadeData();
-    const userScores = data.users[currentUser]?.scores || {};
+    const userScores = currentUser ? (data.users[currentUser]?.scores || {}) : {};
     const keys = Object.keys(userScores);
 
     if (keys.length === 0) {
         const empty = document.createElement('div');
-        empty.style.cssText = 'text-align: center; color: #94a3b8; padding: 1rem;';
-        empty.innerText = 'No scores recorded yet. Play a game!';
+        empty.className = 'score-empty';
+        empty.innerText = 'NO HIGH SCORES YET. INSERT COIN & PLAY!';
         list.appendChild(empty);
     } else {
-        keys.sort((a, b) => (userScores[b] || 0) - (userScores[a] || 0)).forEach(game => {
+        keys.sort((a, b) => (userScores[b] || 0) - (userScores[a] || 0)).forEach((game, idx) => {
             const row = document.createElement('div');
             row.className = 'score-row';
-            row.innerHTML = `<span style="text-transform: capitalize;">${game}</span><span style="color: #fbbf24; font-weight: bold;">${userScores[game] || 0}</span>`;
+            row.innerHTML = `
+                <span class="score-rank">#${idx + 1} ${game.toUpperCase()}</span>
+                <span class="score-pts">${userScores[game] || 0}</span>
+            `;
             list.appendChild(row);
         });
     }

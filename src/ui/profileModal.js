@@ -2,6 +2,12 @@ import { pixelAvatars } from '../data/avatars.js';
 import { getArcadeData, saveArcadeData, getCurrentUser, setCurrentUser } from '../core/storage.js';
 import { updateUserDisplay, closeDropdownMenu } from './navbar.js';
 
+let onProfileUpdatedCallback = null;
+
+export function setOnProfileUpdated(cb) {
+    onProfileUpdatedCallback = cb;
+}
+
 function ensureProfileModal() {
     let modal = document.getElementById('profileModal');
     if (modal) return modal;
@@ -10,26 +16,26 @@ function ensureProfileModal() {
     modal.id = 'profileModal';
     modal.className = 'dynamic-modal';
     modal.innerHTML = `
-        <div class="dynamic-modal-card">
-            <h2>Profile</h2>
+        <div class="dynamic-modal-card retro-panel">
+            <h2 class="retro-modal-title">PILOT CARD</h2>
             <div id="profileStats" class="profile-stats-box">
-                <div style="color: #94a3b8; font-size: 0.9rem;">Most Played Game</div>
-                <div id="mostPlayedDisplay" style="color: #fbbf24; font-size: 1.2rem; font-weight: bold;">-</div>
+                <div class="stat-label">MOST PLAYED CARTRIDGE</div>
+                <div id="mostPlayedDisplay" class="stat-value">-</div>
             </div>
-            <div style="margin-bottom: 1rem;">
-                <label for="profileUsername" style="display:block; margin-bottom: 0.5rem; color: #94a3b8;">Username</label>
-                <input type="text" id="profileUsername">
+            <div class="field-group">
+                <label for="profileUsername">PLAYER NAME</label>
+                <input type="text" id="profileUsername" maxlength="16">
             </div>
-            <div style="margin-bottom: 1.25rem;">
-                <label style="display:block; margin-bottom: 0.5rem; color: #94a3b8;">Choose Avatar</label>
+            <div class="field-group">
+                <label>SELECT PIXEL AVATAR</label>
                 <div id="avatarGrid" class="avatar-grid">
-                    ${pixelAvatars.map((svg, i) => `<div class="avatar-option" data-idx="${i}">${svg}</div>`).join('')}
+                    ${pixelAvatars.map((svg, i) => `<button type="button" class="avatar-option" data-idx="${i}" aria-label="Avatar ${i + 1}">${svg}</button>`).join('')}
                 </div>
             </div>
-            <div id="profileError" class="error" style="margin-bottom: 0.75rem;"></div>
-            <div style="display: flex; gap: 0.75rem;">
-                <button id="closeProfileBtn" type="button" style="flex: 1; background: #334155; color: white; border-radius: 0.5rem; clip-path: none;">Cancel</button>
-                <button id="saveProfileBtn" type="button" class="btn-primary" style="flex: 1; border-radius: 0.5rem; clip-path: none;">Save Changes</button>
+            <div id="profileError" class="error"></div>
+            <div class="modal-actions">
+                <button id="closeProfileBtn" type="button" class="btn-secondary">CANCEL</button>
+                <button id="saveProfileBtn" type="button" class="btn-primary">SAVE PILOT</button>
             </div>
         </div>
     `;
@@ -53,9 +59,12 @@ function ensureProfileModal() {
     return modal;
 }
 
-export function openProfileModal() {
+export function openProfileModal(onNoUser) {
     const currentUser = getCurrentUser();
-    if (!currentUser) return;
+    if (!currentUser) {
+        onNoUser?.();
+        return;
+    }
 
     const modal = ensureProfileModal();
     closeDropdownMenu();
@@ -69,15 +78,15 @@ export function openProfileModal() {
 
     const data = getArcadeData();
     const userCounts = data.users[currentUser]?.playCounts || {};
-    let maxGame = 'None';
+    let maxGame = 'NONE';
     let maxCount = 0;
     for (const [game, count] of Object.entries(userCounts)) {
         if (count > maxCount) {
             maxCount = count;
-            maxGame = game.charAt(0).toUpperCase() + game.slice(1);
+            maxGame = game.toUpperCase();
         }
     }
-    document.getElementById('mostPlayedDisplay').innerText = maxGame + (maxCount > 0 ? ` (${maxCount} plays)` : '');
+    document.getElementById('mostPlayedDisplay').innerText = maxGame + (maxCount > 0 ? ` (${maxCount} PLAYS)` : '');
 
     const currentIdx = data.users[currentUser]?.avatar || 0;
     options.forEach((opt, i) => {
@@ -98,7 +107,7 @@ function saveProfile() {
     const newAvatarIdx = selected ? parseInt(selected.dataset.idx, 10) : 0;
 
     if (!newName) {
-        error.innerText = 'Username cannot be empty.';
+        error.innerText = 'PLAYER NAME CANNOT BE EMPTY.';
         return;
     }
 
@@ -107,7 +116,7 @@ function saveProfile() {
 
     if (newName !== currentUser) {
         if (data.users[newName]) {
-            error.innerText = 'Username already taken.';
+            error.innerText = 'NAME ALREADY TAKEN!';
             return;
         }
         data.users[newName] = data.users[currentUser];
@@ -115,12 +124,12 @@ function saveProfile() {
         targetUser = newName;
         setCurrentUser(newName);
         data.lastUser = newName;
-        if (data.rememberedUser === currentUser) data.rememberedUser = newName;
     }
 
     data.users[targetUser].avatar = newAvatarIdx;
     saveArcadeData(data);
 
-    updateUserDisplay(targetUser, openProfileModal);
+    updateUserDisplay(targetUser, () => openProfileModal());
+    onProfileUpdatedCallback?.(targetUser);
     modal.classList.remove('open');
 }

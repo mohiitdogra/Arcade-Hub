@@ -1,14 +1,16 @@
-import { getHighScore, saveHighScore, incrementPlayCount } from './storage.js';
+import { getHighScore, saveHighScore, incrementPlayCount, getCurrentUser } from './storage.js';
 import { playMusic, stopMusic } from './audio.js';
 import { clearParticles, createParticles, drawParticles } from './particles.js';
 import { getActiveGridId, setActiveGridId } from './theme.js';
 import { showGameOverModal, hideGameOverModal } from '../ui/gameOverModal.js';
 import { getGameById } from '../data/gamesRegistry.js';
 import { setupTouchControls, teardownTouchControls, getCanvasCoords, isFlagModeActive } from './touchControls.js';
+import { openPlayerSetupModal } from './playerSession.js';
 
 let currentGameType = '';
 let activeCleanup = null;
 let loadTimerId = null;
+let onExitRefreshCallback = null;
 
 // Tracked resources for automatic teardown on retry/exit
 const activeTimers = {
@@ -18,6 +20,10 @@ const activeTimers = {
     listeners: []
 };
 
+export function setOnExitRefresh(cb) {
+    onExitRefreshCallback = cb;
+}
+
 export function getCurrentGameType() {
     return currentGameType;
 }
@@ -25,7 +31,7 @@ export function getCurrentGameType() {
 export function setCurrentGameType(gameType) {
     currentGameType = gameType;
     const highEl = document.getElementById('highScoreDisplay');
-    if (highEl) highEl.innerText = `High Score: ${getHighScore(gameType)}`;
+    if (highEl) highEl.innerText = `HI-SCORE: ${getHighScore(gameType)}`;
 }
 
 export function cleanupActiveGame() {
@@ -168,10 +174,20 @@ export function exitToLibrary() {
     const gridToRestore = document.getElementById(getActiveGridId()) || document.getElementById('retroGrid');
     gridToRestore?.classList.remove('hidden');
 
+    onExitRefreshCallback?.();
     playMusic();
 }
 
 export async function loadGame(gameType, explicitVariant = null) {
+    // Require choosing a player name & avatar before playing
+    if (!getCurrentUser()) {
+        openPlayerSetupModal({
+            allowClose: true,
+            onComplete: () => loadGame(gameType, explicitVariant)
+        });
+        return;
+    }
+
     stopMusic();
     cleanupActiveGame();
     hideGameOverModal();
@@ -185,7 +201,19 @@ export async function loadGame(gameType, explicitVariant = null) {
     else if (gameDef.category === 'newera') setActiveGridId('newEraGrid');
 
     document.querySelectorAll('.game-grid').forEach(grid => grid.classList.add('hidden'));
-    document.getElementById('activeGameContainer')?.classList.remove('hidden');
+    const overlay = document.getElementById('activeGameContainer');
+    overlay?.classList.remove('hidden');
+
+    // Trigger lightweight CRT boot animation on bezel
+    const bezel = document.querySelector('.arcade-bezel');
+    if (bezel) {
+        bezel.classList.remove('crt-boot');
+        void bezel.offsetWidth;
+        bezel.classList.add('crt-boot');
+    }
+
+    const titleEl = document.getElementById('activeGameTitle');
+    if (titleEl) titleEl.innerText = gameDef.title || gameType.toUpperCase();
 
     const loader = document.getElementById('gameLoadingOverlay');
     loader?.classList.remove('hidden');
@@ -195,7 +223,7 @@ export async function loadGame(gameType, explicitVariant = null) {
     const scoreEl = document.getElementById('gameScore');
     if (scoreEl) scoreEl.innerText = 'Score: 0';
     const highEl = document.getElementById('highScoreDisplay');
-    if (highEl) highEl.innerText = `High Score: ${getHighScore(currentGameType)}`;
+    if (highEl) highEl.innerText = `HI-SCORE: ${getHighScore(currentGameType)}`;
 
     const controlsEl = document.getElementById('gameControlsDisplay');
     if (controlsEl) controlsEl.innerHTML = `<p>${gameDef.controls}</p>`;
@@ -223,7 +251,7 @@ export async function loadGame(gameType, explicitVariant = null) {
         } catch (err) {
             console.error(`Failed to start game "${gameType}":`, err);
         }
-    }, 350);
+    }, 260);
 }
 
 export function initGameRunner() {

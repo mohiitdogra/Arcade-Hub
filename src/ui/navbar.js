@@ -1,18 +1,30 @@
 import { pixelAvatars } from '../data/avatars.js';
-import { getArcadeData, saveArcadeData } from '../core/storage.js';
+import { getArcadeData } from '../core/storage.js';
 
-export function updateUserDisplay(name, onOpenProfile) {
-    const data = getArcadeData();
-    const avatarIdx = data.users[name]?.avatar || 0;
-    const svg = pixelAvatars[avatarIdx] || pixelAvatars[0];
+export function updateUserDisplay(name, onOpenProfile, onOpenSwitch) {
     const greeting = document.getElementById('userGreeting');
     if (!greeting) return;
 
+    if (!name) {
+        greeting.innerHTML = `
+            <span class="insert-coin-dot"></span>
+            <span class="username-text">CHOOSE PILOT</span>
+        `;
+        greeting.classList.remove('hidden');
+        greeting.classList.add('is-guest');
+        greeting.onclick = onOpenSwitch || onOpenProfile;
+        return;
+    }
+
+    const data = getArcadeData();
+    const avatarIdx = data.users[name]?.avatar || 0;
+    const svg = pixelAvatars[avatarIdx] || pixelAvatars[0];
+
+    greeting.classList.remove('hidden', 'is-guest');
     greeting.innerHTML = `
         <div class="avatar-box">${svg}</div>
         <span class="username-text">${name}</span>
     `;
-    greeting.classList.remove('hidden');
     greeting.onclick = onOpenProfile;
 }
 
@@ -21,10 +33,9 @@ export function closeDropdownMenu() {
     if (menu) menu.classList.remove('menu-visible');
 }
 
-export function initNavbar({ onOpenProfile, onOpenScoreboard, onOpenSettings }) {
+export function initNavbar(callbacks) {
     const hamburgerBtn = document.getElementById('hamburgerBtn');
     const menu = document.getElementById('dropdownMenu');
-    const logoutBtn = document.getElementById('menuLogoutBtn');
 
     if (hamburgerBtn && menu) {
         hamburgerBtn.onclick = (e) => {
@@ -40,30 +51,25 @@ export function initNavbar({ onOpenProfile, onOpenScoreboard, onOpenSettings }) 
         }
     });
 
-    if (logoutBtn) {
-        logoutBtn.onclick = () => {
-            const data = getArcadeData();
-            data.lastUser = null;
-            saveArcadeData(data);
-            location.reload();
-        };
-    }
-
-    // Wire drawer items cleanly
     if (menu) {
-        renderDrawerMenu({ onOpenProfile, onOpenScoreboard, onOpenSettings });
+        renderDrawerMenu(callbacks);
     }
 }
 
-export function renderDrawerMenu({ onOpenProfile, onOpenScoreboard, onOpenSettings }) {
+export function renderDrawerMenu({ onOpenProfile, onOpenSwitchPlayer, onOpenScoreboard, onOpenSettings }) {
     const menu = document.getElementById('dropdownMenu');
     if (!menu) return;
     menu.innerHTML = '';
 
+    const header = document.createElement('div');
+    header.className = 'drawer-header';
+    header.innerText = 'ARCADE MENU';
+    menu.appendChild(header);
+
     const items = [
-        { label: 'Profile', onClick: () => { closeDropdownMenu(); onOpenProfile(); } },
-        { label: 'Scoreboard', onClick: () => { closeDropdownMenu(); onOpenScoreboard(); } },
-        { label: 'Settings', onClick: () => { closeDropdownMenu(); onOpenSettings(); } }
+        { label: '🕹️ EDIT PROFILE', onClick: () => { closeDropdownMenu(); onOpenProfile(); } },
+        { label: '🏆 HIGH SCORES', onClick: () => { closeDropdownMenu(); onOpenScoreboard(); } },
+        { label: '⚙️ SETTINGS', onClick: () => { closeDropdownMenu(); onOpenSettings(); } }
     ];
 
     items.forEach(({ label, onClick }) => {
@@ -75,15 +81,13 @@ export function renderDrawerMenu({ onOpenProfile, onOpenScoreboard, onOpenSettin
         menu.appendChild(btn);
     });
 
-    const logoutBtn = document.createElement('button');
-    logoutBtn.type = 'button';
-    logoutBtn.className = 'drawer-btn logout-btn';
-    logoutBtn.innerText = 'Logout';
-    logoutBtn.onclick = () => {
-        const data = getArcadeData();
-        data.lastUser = null;
-        saveArcadeData(data);
-        location.reload();
+    const switchBtn = document.createElement('button');
+    switchBtn.type = 'button';
+    switchBtn.className = 'drawer-btn switch-pilot-btn';
+    switchBtn.innerText = '👾 SWITCH PILOT';
+    switchBtn.onclick = () => {
+        closeDropdownMenu();
+        onOpenSwitchPlayer?.();
     };
-    menu.appendChild(logoutBtn);
+    menu.appendChild(switchBtn);
 }

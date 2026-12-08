@@ -1,4 +1,4 @@
-import { getArcadeData, saveArcadeData, getCurrentUser } from '../core/storage.js';
+import { getArcadeData, saveArcadeData, getCurrentUser, deletePlayerProfile } from '../core/storage.js';
 import { playMusic, stopMusic } from '../core/audio.js';
 import { toggleThemeMode, getIsDarkMode } from '../core/theme.js';
 import { closeDropdownMenu } from './navbar.js';
@@ -11,7 +11,7 @@ export function initSettingsModal() {
     }
 }
 
-export function openSettingsModal() {
+export function openSettingsModal({ onProfileReset } = {}) {
     const modal = document.getElementById('settingsModal');
     if (!modal) return;
     closeDropdownMenu();
@@ -33,13 +33,11 @@ export function openSettingsModal() {
     if (delBtn) {
         delBtn.style.display = currentUser ? 'block' : 'none';
         delBtn.onclick = () => {
-            if (confirm('Are you sure you want to delete your account? This cannot be undone.')) {
-                const latest = getArcadeData();
-                delete latest.users[currentUser];
-                latest.lastUser = null;
-                if (latest.rememberedUser === currentUser) latest.rememberedUser = null;
-                saveArcadeData(latest);
-                location.reload();
+            if (confirm(`Reset saved data and high scores for "${currentUser}"?`)) {
+                deletePlayerProfile(currentUser);
+                stopMusic();
+                modal.classList.remove('show');
+                onProfileReset?.();
             }
         };
     }

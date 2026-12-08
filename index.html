@@ -3,198 +3,178 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Arcade Hub | Level Up Your Fun</title>
+    <title>Arcade Hub | Retro Cartridge Console</title>
     <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Press+Start+2P&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="styles/main.css">
 </head>
 <body>
-    <div class="scanlines"></div>
-    <div class="bg-animation">
-        <div class="star-field"></div>
-        <div class="glow-orb"></div>
-        <div class="retro-grid"></div>
-        <div class="retro-bg">
-            <div class="retro-symbol" style="top: 20%; left: 10%; animation-delay: 0s;">1UP</div>
-            <div class="retro-symbol" style="top: 15%; left: 85%; animation-delay: 1.5s; font-size: 2rem;">★</div>
-            <div class="retro-symbol" style="top: 60%; left: 80%; animation-delay: 2.5s;">INSERT COIN</div>
-            <div class="retro-symbol" style="top: 75%; left: 15%; animation-delay: 0.5s; font-size: 2.5rem;">■</div>
-            <div class="retro-symbol" style="top: 40%; left: 90%; animation-delay: 1s; font-size: 2rem;">⚡</div>
-            <div class="retro-symbol" style="top: 85%; left: 50%; animation-delay: 2s;">HIGH SCORE</div>
-            <div class="retro-symbol" style="top: 30%; left: 20%; animation-delay: 3s; font-size: 2rem;">▲</div>
-            <div class="retro-symbol" style="top: 50%; left: 5%; animation-delay: 1.2s;">XP</div>
-        </div>
-        <div class="brain-bg hidden">
-            <div class="brain-symbol" style="top: 15%; left: 10%; animation-delay: 0s;">+</div>
-            <div class="brain-symbol" style="top: 25%; left: 85%; animation-delay: 1s;">×</div>
-            <div class="brain-symbol" style="top: 70%; left: 15%; animation-delay: 2s;">?</div>
-            <div class="brain-symbol" style="top: 60%; left: 75%; animation-delay: 0.5s;">÷</div>
-            <div class="brain-symbol" style="top: 40%; left: 40%; animation-delay: 1.5s;">√</div>
-            <div class="brain-symbol" style="top: 80%; left: 50%; animation-delay: 2.5s;">%</div>
-            <div class="brain-symbol" style="top: 10%; left: 50%; animation-delay: 0.8s;">π</div>
-            <div class="brain-symbol" style="top: 85%; left: 85%; animation-delay: 1.2s;">=</div>
-        </div>
-        <div class="newera-bg hidden">
-            <div class="newera-symbol" style="top: 20%; left: 20%; animation-delay: 0s;">⚛</div>
-            <div class="newera-symbol" style="top: 70%; left: 80%; animation-delay: 1s;">∞</div>
-            <div class="newera-symbol" style="top: 40%; left: 50%; animation-delay: 2s;">⚠</div>
-            <div class="newera-symbol" style="top: 10%; left: 90%; animation-delay: 0.5s;">⚡</div>
-            <div class="newera-symbol" style="top: 80%; left: 10%; animation-delay: 1.5s;">Ω</div>
-        </div>
-    </div>
-
-    <div class="ufo-container">
-        <div class="ufo-ship">
-            <div class="ufo-glass">
-                <div class="ufo-pilot"></div>
-            </div>
-            <div class="ufo-base"></div>
-            <div class="ufo-lights"></div>
-        </div>
-    </div>
-
     <nav class="navbar">
-        <div id="mainMenu" class="menu-container hidden">
-            <div class="hamburger" id="hamburgerBtn" aria-label="Open menu">
-                <div class="line"></div>
-                <div class="line"></div>
-                <div class="line"></div>
+        <div class="nav-left">
+            <div id="mainMenu" class="menu-container">
+                <div class="hamburger" id="hamburgerBtn" aria-label="Open menu">
+                    <div class="line"></div>
+                    <div class="line"></div>
+                    <div class="line"></div>
+                </div>
+                <div id="dropdownMenu" class="dropdown-menu"></div>
             </div>
-            <div id="dropdownMenu" class="dropdown-menu">
-                <button id="menuLogoutBtn" type="button">Logout</button>
+            <div class="logo">
+                ARCADE<span>HUB</span>
+                <span class="logo-coin-badge">1UP</span>
             </div>
         </div>
-        <div class="logo">ARCADE<span>HUB</span></div>
         <div class="auth-buttons">
-            <button id="openLogin" type="button">Login</button>
-            <button id="openSignup" type="button" class="btn-primary">Sign Up</button>
-            <span id="userGreeting" class="hidden"></span>
+            <span id="userGreeting" role="button" tabindex="0"></span>
         </div>
     </nav>
 
-    <header class="hero">
-        <div class="hero-content">
-            <h1 class="floating-text">
-                <span>A</span><span>R</span><span>C</span><span>A</span><span>D</span><span>E</span>
-                &nbsp;
-                <span class="accent-letter">H</span><span class="accent-letter">U</span><span class="accent-letter">B</span>
-            </h1>
-            <p class="tagline">Retro Soul. Modern Play.</p>
-            <div class="description-box">
-                <p>
-                    Welcome to <strong>Arcade Hub</strong>, the ultimate digital playground for gamers who miss the golden era of pixels and high scores.
-                </p>
-            </div>
-            <button id="ctaBtn" type="button" class="btn-primary">Start Playing Now</button>
-        </div>
-    </header>
-
-    <section id="gamesSection" class="games-section hidden">
-        <div class="category-tabs">
-            <button id="tabRetro" type="button" class="tab-btn active">
-                <span class="tab-icon">🕹️</span>
-                <div class="tab-label">
-                    <span style="font-family: 'Press Start 2P', cursive; font-size: 0.7rem; letter-spacing: 1px; margin-bottom: 3px;">RETRO</span>
-                    <span class="tab-sub" style="font-family: 'Orbitron', sans-serif;">GAMES</span>
+    <main>
+        <section id="gamesSection" class="games-section">
+            <div id="arcadeStatusStrip" class="arcade-status-strip">
+                <div class="strip-info">
+                    <span class="strip-badge"><span class="strip-dot"></span><span id="stripPlayerName">1UP: SELECT PILOT</span></span>
+                    <span id="stripGameCount" class="strip-count">CARTRIDGES: 25</span>
                 </div>
-            </button>
-            <button id="tabBrain" type="button" class="tab-btn">
-                <span class="tab-icon">🧠</span>
-                <div class="tab-label">
-                    <span style="font-family: 'Orbitron', sans-serif; font-weight: 900; font-size: 1rem; letter-spacing: 1px;">BRAIN</span>
-                    <span class="tab-sub">GAMES</span>
-                </div>
-            </button>
-            <button id="tabNewEra" type="button" class="tab-btn">
-                <span class="tab-icon">🚀</span>
-                <div class="tab-label">
-                    <span style="font-family: 'Rajdhani', sans-serif; font-weight: 900; font-size: 1rem; letter-spacing: 1px;">NEW</span>
-                    <span class="tab-sub">ERA</span>
-                </div>
-            </button>
-        </div>
-
-        <div id="retroGrid" class="game-grid"></div>
-        <div id="brainGrid" class="game-grid hidden"></div>
-        <div id="newEraGrid" class="game-grid hidden"></div>
-
-        <!-- Active Game Area -->
-        <div id="activeGameContainer" class="game-overlay hidden">
-            <div class="game-overlay-header">
-                <div class="game-header-actions">
-                    <button id="backToLibrary" type="button" class="btn-primary">← Back to Library</button>
-                    <button id="toggleTouchControlsBtn" type="button" class="touch-toggle-btn hidden" title="Toggle On-Screen Controls">🎮 Pad</button>
-                </div>
-                <div class="game-score-group">
-                    <h3 id="gameScore">Score: 0</h3>
-                    <div id="highScoreDisplay">High Score: 0</div>
+                <div class="strip-actions">
+                    <button id="stripHighScoresBtn" type="button" class="btn-secondary strip-btn">🏆 SCORES</button>
+                    <button id="stripSwitchPilotBtn" type="button" class="btn-secondary strip-btn">👾 PILOT</button>
                 </div>
             </div>
 
-            <div class="canvas-stage">
-                <div id="gameLoadingOverlay" class="game-loading-overlay hidden">
-                    <div class="loader"></div>
-                    <p>Loading Game...</p>
-                </div>
-                <canvas id="gameCanvas" width="800" height="600"></canvas>
-                <div id="pioLeaderboard" class="hidden">
-                    <h4>Leaderboard</h4>
-                    <ul id="pioLeaderboardList"></ul>
-                </div>
+            <div class="category-tabs">
+                <button id="tabRetro" type="button" class="tab-btn active">
+                    <span class="tab-icon">🕹️</span>
+                    <div class="tab-label">
+                        <span class="tab-title">RETRO</span>
+                        <span class="tab-sub">GAMES</span>
+                    </div>
+                </button>
+                <button id="tabBrain" type="button" class="tab-btn">
+                    <span class="tab-icon">🧠</span>
+                    <div class="tab-label">
+                        <span class="tab-title">BRAIN</span>
+                        <span class="tab-sub">GAMES</span>
+                    </div>
+                </button>
+                <button id="tabNewEra" type="button" class="tab-btn">
+                    <span class="tab-icon">🚀</span>
+                    <div class="tab-label">
+                        <span class="tab-title">NEW</span>
+                        <span class="tab-sub">ERA</span>
+                    </div>
+                </button>
             </div>
 
-            <div id="touchControls" class="touch-controls hidden"></div>
-            <div id="gameControlsDisplay" class="game-controls"><p>Use <strong>Arrow Keys</strong> to Move</p></div>
-        </div>
-    </section>
+            <div id="retroGrid" class="game-grid grid-enter"></div>
+            <div id="brainGrid" class="game-grid hidden"></div>
+            <div id="newEraGrid" class="game-grid hidden"></div>
 
-    <div id="authModal" class="modal">
+            <!-- Active Game Cabinet Area -->
+            <div id="activeGameContainer" class="game-overlay hidden">
+                <div class="arcade-cabinet-shell">
+                    <div class="game-overlay-header">
+                        <div class="game-header-actions">
+                            <button id="backToLibrary" type="button" class="btn-primary">◀ EXIT</button>
+                            <button id="toggleTouchControlsBtn" type="button" class="touch-toggle-btn hidden" title="Toggle On-Screen Controls">🎮 PAD</button>
+                        </div>
+                        <div id="activeGameTitle" class="cabinet-marquee-title">ARCADE</div>
+                        <div class="game-score-group">
+                            <h3 id="gameScore">Score: 0</h3>
+                            <div id="highScoreDisplay">HI-SCORE: 0</div>
+                        </div>
+                    </div>
+
+                    <div class="arcade-bezel">
+                        <div class="bezel-top-bar">
+                            <span>CRT-800 MONITOR</span>
+                            <span class="bezel-power-led">PWR ON</span>
+                        </div>
+                        <div class="canvas-stage">
+                            <div id="gameLoadingOverlay" class="game-loading-overlay hidden">
+                                <div class="loader"></div>
+                                <p>BOOTING CARTRIDGE...</p>
+                            </div>
+                            <canvas id="gameCanvas" width="800" height="600"></canvas>
+                            <div id="pioLeaderboard" class="hidden">
+                                <h4>LEADERBOARD</h4>
+                                <ul id="pioLeaderboardList"></ul>
+                            </div>
+                            <div class="crt-scanlines-local"></div>
+                        </div>
+                    </div>
+
+                    <div id="touchControls" class="touch-controls hidden"></div>
+                    <div id="gameControlsDisplay" class="game-controls"><p>Use <strong>Arrow Keys</strong> to Move</p></div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Player Name & Avatar Setup Modal -->
+    <div id="playerSetupModal" class="modal">
         <div class="modal-content">
-            <h2 id="modalTitle" style="text-align: center;">Login</h2>
-            <div class="input-group">
-                <input type="text" id="username" placeholder="Username" required style="text-align: center;">
+            <h2 class="retro-modal-title">CHOOSE YOUR PILOT</h2>
+            <p class="retro-modal-subtitle">Enter your arcade handle & pick an 8-bit avatar before playing.</p>
+
+            <div class="field-group">
+                <label for="playerNameInput">PLAYER NAME</label>
+                <input type="text" id="playerNameInput" placeholder="PLAYER 1" maxlength="16" autocomplete="off">
             </div>
-            <div class="input-group">
-                <input type="password" id="password" placeholder="Password" required style="text-align: center;">
+
+            <div class="field-group">
+                <label>SELECT PIXEL AVATAR</label>
+                <div id="setupAvatarGrid" class="avatar-grid"></div>
             </div>
-            <p id="errorMsg" class="error"></p>
-            <button id="authSubmit" type="button" class="btn-primary">Continue</button>
-            <button id="closeModal" type="button">Cancel and Close</button>
+
+            <div id="savedPlayersSection" class="saved-pilots-section hidden">
+                <span class="saved-pilots-label">SAVED LOCAL PILOTS (TAP TO LOAD)</span>
+                <div id="savedPlayersList" class="saved-pilots-list"></div>
+            </div>
+
+            <p id="playerSetupError" class="error"></p>
+
+            <div class="modal-actions">
+                <button id="closePlayerSetupBtn" type="button" class="btn-secondary">BROWSE</button>
+                <button id="playerSetupSubmit" type="button" class="btn-primary">PRESS START</button>
+            </div>
         </div>
     </div>
 
+    <!-- Game Over Modal -->
     <div id="gameOverModal" class="modal">
         <div class="modal-content" style="text-align: center; align-items: center;">
-            <h2 id="gameOverTitle" style="color: var(--accent); font-size: 2rem; text-transform: uppercase; margin: 0;">Game Over</h2>
-            <p id="gameOverMessage" style="color: #cbd5e1; font-size: 1.2rem; line-height: 1.6; margin: 1rem 0;"></p>
-            <div style="display: flex; gap: 1rem; width: 100%; justify-content: center;">
-                <button id="retryBtn" type="button" class="btn-primary" style="flex: 1;">Retry</button>
-                <button id="exitBtn" type="button" style="flex: 1; background: transparent; border: 1px solid var(--error); color: var(--error);">Exit</button>
+            <h2 id="gameOverTitle">GAME OVER</h2>
+            <div id="gameOverMessage"></div>
+            <div class="modal-actions">
+                <button id="retryBtn" type="button" class="btn-primary">RETRY</button>
+                <button id="exitBtn" type="button" class="btn-danger">EXIT</button>
             </div>
         </div>
     </div>
 
+    <!-- Settings Modal -->
     <div id="settingsModal" class="modal">
         <div class="modal-content">
-            <h2 style="text-align: center; color: var(--accent);">Settings</h2>
-            <div style="display: flex; justify-content: space-between; align-items: center; margin: 0.5rem 0;">
-                <span style="color: var(--text); font-size: 1.1rem;">Dark Mode</span>
+            <h2 class="retro-modal-title">SYSTEM CONFIG</h2>
+            <div class="setting-row">
+                <span>Dark Cabinet Mode</span>
                 <label class="switch">
                     <input type="checkbox" id="themeToggle" checked>
                     <span class="slider"></span>
                 </label>
             </div>
-            <div style="margin-bottom: 1rem; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 1rem;">
-                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
-                    <span style="color: var(--text);">Music</span>
-                    <input type="checkbox" id="settingMusic" style="width: auto; transform: scale(1.5);">
+            <div class="setting-group">
+                <div class="setting-row">
+                    <span>Arcade Music</span>
+                    <input type="checkbox" id="settingMusic" class="setting-checkbox">
                 </div>
-                <div style="display: flex; justify-content: space-between; align-items: center;">
-                    <span style="color: var(--text);">Sound Effects</span>
-                    <input type="checkbox" id="settingSFX" style="width: auto; transform: scale(1.5);">
+                <div class="setting-row">
+                    <span>Sound Effects</span>
+                    <input type="checkbox" id="settingSFX" class="setting-checkbox">
                 </div>
             </div>
-            <button id="deleteAccountBtn" type="button" class="btn-primary" style="background: var(--error); width: 100%; margin-bottom: 0.5rem; display: none;">Delete Account</button>
-            <button id="closeSettingsBtn" type="button" class="btn-primary">Close</button>
+            <button id="deleteAccountBtn" type="button" class="btn-danger" style="width: 100%; display: none;">RESET PILOT DATA</button>
+            <button id="closeSettingsBtn" type="button" class="btn-primary">SAVE & CLOSE</button>
         </div>
     </div>
 

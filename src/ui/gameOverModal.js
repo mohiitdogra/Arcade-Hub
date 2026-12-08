@@ -1,5 +1,5 @@
 /**
- * Animated Game Over / Win modal controller.
+ * Animated Retro Game Over / Stage Clear modal controller.
  */
 
 export function showGameOverModal({ score, highScore, isNewHigh, win = false, subtitle = '', onRetry, onExit }) {
@@ -10,32 +10,20 @@ export function showGameOverModal({ score, highScore, isNewHigh, win = false, su
 
     if (win) {
         title.innerHTML = 'YOU WIN!'.split('').map(char => {
-            if (char === ' ') return '<span style="display:inline-block; width: 1rem;">&nbsp;</span>';
-            const delay = Math.random() * 1;
-            const duration = 2 + Math.random() * 1.5;
-            return `<span class="game-over-char" style="animation: gameOverFloat ${duration}s ease-in-out ${delay}s infinite;">${char}</span>`;
+            if (char === ' ') return '<span style="display:inline-block; width: 0.75rem;">&nbsp;</span>';
+            return `<span class="game-over-char">${char}</span>`;
         }).join('');
     } else {
-        const gameText = 'GAME'.split('').map(char => {
-            const delay = Math.random() * 1;
-            const duration = 2 + Math.random() * 1.5;
-            return `<span class="game-char" style="animation: gameOverFloat ${duration}s ease-in-out ${delay}s infinite;">${char}</span>`;
-        }).join('');
-
-        const overText = 'OVER'.split('').map(char => {
-            const floatDelay = Math.random() * 1;
-            const floatDuration = 2 + Math.random() * 1.5;
-            const glitchDuration = 3 + Math.random() * 2;
-            return `<span class="over-char-wrapper" style="animation: gameOverFloat ${floatDuration}s ease-in-out ${floatDelay}s infinite;"><span class="over-char" style="animation-duration: ${glitchDuration}s;">${char}</span></span>`;
-        }).join('');
-
-        title.innerHTML = `${gameText}<span style="display:inline-block; width: 1rem;">&nbsp;</span>${overText}`;
+        const gameText = 'GAME'.split('').map(char => `<span class="game-char">${char}</span>`).join('');
+        const overText = 'OVER'.split('').map(char => `<span class="over-char-wrapper"><span class="over-char">${char}</span></span>`).join('');
+        title.innerHTML = `${gameText}<span style="display:inline-block; width: 0.75rem;">&nbsp;</span>${overText}`;
     }
 
-    let html = subtitle ? `<div style="margin-bottom: 0.5rem; color: #94a3b8;">${subtitle}</div>` : '';
-    html += `Score: <span style="color:white">${score}</span><br>High Score: <span style="color:var(--accent)">${highScore}</span>`;
+    let html = subtitle ? `<div class="gameover-subtitle">${subtitle}</div>` : '';
+    html += `<div class="gameover-stat-line">SCORE <span>${score}</span></div>`;
+    html += `<div class="gameover-stat-line">HI-SCORE <span class="hi-val">${highScore}</span></div>`;
     if (isNewHigh) {
-        html += `<br><br><span style="color:#fbbf24">🏆 New High Score!</span>`;
+        html += `<div class="new-record-banner">★ NEW HIGH SCORE! ★</div>`;
     }
     msg.innerHTML = html;
 

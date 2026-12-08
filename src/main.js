@@ -1,44 +1,53 @@
-import { getArcadeData } from './core/storage.js';
-import { initAuth, loginUser, showAuthModal } from './core/auth.js';
+import { getCurrentUser } from './core/storage.js';
+import { initPlayerSession, openPlayerSetupModal } from './core/playerSession.js';
 import { initTheme, switchTab, toggleThemeMode, setActiveGridId } from './core/theme.js';
-import { initGameRunner, loadGame } from './core/gameRunner.js';
-import { initNavbar } from './ui/navbar.js';
-import { openProfileModal } from './ui/profileModal.js';
+import { initGameRunner, loadGame, setOnExitRefresh } from './core/gameRunner.js';
+import { initNavbar, updateUserDisplay } from './ui/navbar.js';
+import { openProfileModal, setOnProfileUpdated } from './ui/profileModal.js';
 import { openScoreboardModal } from './ui/scoreboardModal.js';
 import { initSettingsModal, openSettingsModal } from './ui/settingsModal.js';
-import { initLibraryView } from './ui/libraryView.js';
-import { initHeroLetters, initHomePageAnimation, initUfoController, initAuthAliens } from './ui/homeAnimations.js';
+import { initLibraryView, refreshLibraryStatus } from './ui/libraryView.js';
 
 const modalCallbacks = {
-    onOpenProfile: openProfileModal,
+    onOpenProfile: () => openProfileModal(() => openPlayerSetupModal({ allowClose: true })),
+    onOpenSwitchPlayer: () => openPlayerSetupModal({ allowClose: true }),
     onOpenScoreboard: openScoreboardModal,
-    onOpenSettings: openSettingsModal
+    onOpenSettings: () => openSettingsModal({
+        onProfileReset: () => {
+            updateUserDisplay(null, null, () => openPlayerSetupModal({ allowClose: true }));
+            refreshLibraryStatus();
+            openPlayerSetupModal({ allowClose: true });
+        }
+    }),
+    onPlayerChanged: () => {
+        refreshLibraryStatus();
+    }
 };
 
 function bootstrap() {
-    initHeroLetters();
-    initAuthAliens();
     initTheme();
     initSettingsModal();
     initNavbar(modalCallbacks);
     initLibraryView((gameId) => loadGame(gameId));
     initGameRunner();
-    initAuth(modalCallbacks);
 
-    // Preserve optional window hooks for convenience/debugging
+    setOnExitRefresh(refreshLibraryStatus);
+    setOnProfileUpdated(() => refreshLibraryStatus());
+
+    initPlayerSession(modalCallbacks);
+
+    if (!getCurrentUser()) {
+        updateUserDisplay(null, modalCallbacks.onOpenProfile, modalCallbacks.onOpenSwitchPlayer);
+    }
+
+    document.getElementById('stripHighScoresBtn')?.addEventListener('click', openScoreboardModal);
+    document.getElementById('stripSwitchPilotBtn')?.addEventListener('click', () => openPlayerSetupModal({ allowClose: true }));
+
+    // Optional console/window helpers
     window.loadGame = loadGame;
     window.switchTab = switchTab;
     window.toggleThemeMode = toggleThemeMode;
     window.setActiveGrid = setActiveGridId;
-    window.showModal = showAuthModal;
-
-    const data = getArcadeData();
-    if (data.lastUser && data.users[data.lastUser]) {
-        loginUser(data.lastUser, modalCallbacks);
-    } else {
-        initHomePageAnimation();
-        initUfoController();
-    }
 }
 
 if (document.readyState === 'loading') {

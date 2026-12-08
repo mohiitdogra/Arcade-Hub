@@ -1,5 +1,5 @@
 /**
- * Unified localStorage persistence & active user session helpers.
+ * Unified localStorage persistence & active player profile helpers.
  */
 
 const STORAGE_KEY = 'arcadeData';
@@ -18,7 +18,6 @@ export function getArcadeData() {
     const defaultData = {
         users: {},
         settings: { music: true, sfx: true, darkMode: true },
-        rememberedUser: null,
         lastUser: null
     };
     try {
@@ -42,9 +41,40 @@ export function saveArcadeData(data) {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
 }
 
-// Placeholder encoding matching existing stored accounts (not cryptographic security).
-export function hashPassword(password) {
-    return btoa(password);
+export function getAllPlayers() {
+    const data = getArcadeData();
+    return Object.entries(data.users).map(([name, info]) => ({
+        name,
+        avatar: info?.avatar || 0,
+        totalScore: Object.values(info?.scores || {}).reduce((sum, s) => sum + (Number(s) || 0), 0)
+    }));
+}
+
+export function savePlayerProfile(name, avatarIdx) {
+    const trimmed = name.trim();
+    if (!trimmed) return null;
+    const data = getArcadeData();
+    if (!data.users[trimmed]) {
+        data.users[trimmed] = {
+            avatar: avatarIdx,
+            scores: {},
+            playCounts: {}
+        };
+    } else if (typeof avatarIdx === 'number') {
+        data.users[trimmed].avatar = avatarIdx;
+    }
+    data.lastUser = trimmed;
+    saveArcadeData(data);
+    currentUser = trimmed;
+    return trimmed;
+}
+
+export function deletePlayerProfile(name) {
+    const data = getArcadeData();
+    delete data.users[name];
+    if (data.lastUser === name) data.lastUser = null;
+    saveArcadeData(data);
+    if (currentUser === name) currentUser = null;
 }
 
 export function getHighScore(game) {
